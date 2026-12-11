@@ -9,6 +9,8 @@
 int main(int argc, char *argv[]) {
     std::setlocale(LC_ALL, "ru_RU.UTF-8");
 
+    Logger::log("Запуск программы");
+
     if (argc != 4) {
         Logger::error("Некорректное количество аргументов");
         return 1;
@@ -24,4 +26,6 @@ int main(int argc, char *argv[]) {
 
     DownloadManager manager(urlFilePath, targetDirectory, streamCount);
     manager.startDownload();
+
+    Logger::log("Завершение программы");
 }

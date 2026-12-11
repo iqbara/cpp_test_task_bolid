@@ -7,10 +7,35 @@
 namespace fs = std::filesystem;
 
 
-std::string FilenameResolver::replaceUnsupportedSymbols(const std::string &filename) {
-    static const std::regex unsupportedSymbols(R"regex([<>:"/\\|?*\x00-\x1F])regex");
+std::string FilenameResolver::replaceUnsupportedSymbols(
+    const std::string &filename
+) {
+    static const std::regex unsupportedSymbols(
+        R"regex([<>:"/\\|?*\x00-\x1F])regex"
+    );
 
-    return std::regex_replace(filename, unsupportedSymbols, "_");
+    static const std::regex reservedNames(
+        R"(^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$))",
+        std::regex::icase
+    );
+
+    std::string result = std::regex_replace(
+        filename, unsupportedSymbols, "_"
+    );
+
+    // Замена точек и пробелов в конце имени
+    for (auto it = result.rbegin(); it != result.rend(); ++it) {
+        if (*it != '.' && *it != ' ')
+            break;
+
+        *it = '_';
+    }
+
+    // Обработка зарезервированных имён Windows
+    if (std::regex_search(result, reservedNames))
+        result.insert(0, "_");
+
+    return result;
 }
 
 std::pair<std::string, std::string> FilenameResolver::splitFilename(const std::string &filename) {

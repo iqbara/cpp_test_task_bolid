@@ -136,19 +136,57 @@ void testUrlUtils() {
 // --------------------------------------------------
 
 void testFilenameResolver() {
+    // replaceUnsupportedSymbols
     {
         CHECK(
-            FilenameResolver::replaceUnsupportedSymbols(
-                "file:name?.txt"
-            ) == "file_name_.txt"
+            FilenameResolver::replaceUnsupportedSymbols("file:name?.txt")
+            == "file_name_.txt"
+        );
+
+        CHECK(
+            FilenameResolver::replaceUnsupportedSymbols("CON.txt")
+            == "_CON.txt"
+        );
+
+        CHECK(
+            FilenameResolver::replaceUnsupportedSymbols("com1.pdf")
+            == "_com1.pdf"
+        );
+
+        CHECK(
+            FilenameResolver::replaceUnsupportedSymbols("CONSOLE.txt")
+            == "CONSOLE.txt"
+        );
+
+        CHECK(
+            FilenameResolver::replaceUnsupportedSymbols("report.txt...")
+            == "report.txt___"
+        );
+
+        CHECK(
+            FilenameResolver::replaceUnsupportedSymbols("report.txt ")
+            == "report.txt_"
+        );
+
+        CHECK(
+            FilenameResolver::replaceUnsupportedSymbols("..")
+            == "__"
+        );
+
+        CHECK(
+            FilenameResolver::replaceUnsupportedSymbols("report.pdf")
+            == "report.pdf"
+        );
+
+        CHECK(
+            FilenameResolver::replaceUnsupportedSymbols("").empty()
         );
     }
 
+    // splitFilename
     {
         const auto [name, extension] =
-                FilenameResolver::splitFilename(
-                    "archive.tar.gz"
-                );
+                FilenameResolver::splitFilename("archive.tar.gz");
 
         CHECK(name == "archive.tar");
         CHECK(extension == ".gz");
@@ -156,9 +194,7 @@ void testFilenameResolver() {
 
     {
         const auto [name, extension] =
-                FilenameResolver::splitFilename(
-                    "README"
-                );
+                FilenameResolver::splitFilename("README");
 
         CHECK(name == "README");
         CHECK(extension.empty());
@@ -166,14 +202,13 @@ void testFilenameResolver() {
 
     {
         const auto [name, extension] =
-                FilenameResolver::splitFilename(
-                    ".env"
-                );
+                FilenameResolver::splitFilename(".env");
 
         CHECK(name == ".env");
         CHECK(extension.empty());
     }
 
+    // resolve
     fs::create_directories(testDirectory);
 
     {

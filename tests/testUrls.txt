@@ -1,0 +1,4 @@
+https://bolid.ru/favicon.ico
+https://bolid.ru/bld/images/logo.png
+https://codeload.github.com/openssl/openssl/zip/refs/heads/master
+https://proof.ovh.net/files/100Mb.dat

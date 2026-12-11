@@ -35,7 +35,9 @@ enable_testing()
 add_executable(cpp_task_tests
         tests/unit_tests.cpp
         src/UrlUtils.cpp
+        include/Logger.hpp
         src/progress/Logger.cpp
+        src/progress/LoggerProgress.cpp
         src/fileHandlers/FilenameResolver.cpp
         src/fileHandlers/UrlParser.cpp
 )
